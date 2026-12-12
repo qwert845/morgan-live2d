@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1720 1100" fill="none">
+  <defs>
+    <linearGradient id="pane" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#8dcfff" stop-opacity=".13"/>
+      <stop offset=".62" stop-color="#50cdf7" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#091733" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#070f24" stop-opacity=".94"/>
+      <stop offset=".7" stop-color="#152743" stop-opacity=".84"/>
+      <stop offset=".93" stop-color="#213d5a"/>
+      <stop offset="1" stop-color="#0c1a32"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".5" cy=".52" r=".51">
+      <stop stop-color="#b4ecff" stop-opacity=".35"/>
+      <stop offset=".43" stop-color="#60c2ed" stop-opacity=".28"/>
+      <stop offset=".88" stop-color="#165087" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#080e2c" stop-opacity=".3"/>
+    </radialGradient>
+    <linearGradient id="night" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#071125" stop-opacity=".22"/>
+      <stop offset=".36" stop-color="#102545" stop-opacity="0"/>
+      <stop offset="1" stop-color="#030818" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" x2="0" y1="1" y2="0">
+      <stop stop-color="#97ebff" stop-opacity=".08"/>
+      <stop offset=".45" stop-color="#61cafa" stop-opacity=".015"/>
+      <stop offset=".94" stop-color="#75cff9" stop-opacity=".16"/>
+    </linearGradient>
+    <path id="spark" d="M0-15C1-3 2-2 10 0 2 1 1 3 0 15-1 3-2 1-10 0-2-2-1-3 0-15Z" fill="#b5e8ff"/>
+    <g id="pier">
+      <path d="M-138 1010V280Q-138 94 0-44 138 94 138 280V1010Z" fill="url(#pane)" stroke="#78b9e0" stroke-opacity=".18" stroke-width="2"/>
+      <path d="M-123 1010V280Q-123 100 0-20 123 100 123 280V1010M-116 1010V275Q-116 104 0-7 116 104 116 275V1010" stroke="#669fc5" stroke-opacity=".28" stroke-width="1.5"/>
+      <g stroke="#4989af" stroke-opacity=".32">
+        <path d="M-60 1010V290Q-60 209 0 151 60 209 60 290V1010M-116 354Q-77 329-60 290-20 266 0 209 20 266 60 290 77 329 116 354"/>
+        <path d="M0 54Q47 116 0 151-47 116 0 54ZM-116 236Q-52 149-105 113M116 236Q52 149 105 113M0 372V635"/>
+        <path d="M0 250 17 311 0 372-17 311Z" fill="url(#pane)"/>
+      </g>
+      <path d="M-180 0H-143V1100H-180Z" fill="url(#pillar)"/>
+      <path d="M-149 0V1100M-165 0V1100" stroke="#5d8aad" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M-180 520h37l-3 9h-32zm0 15h37l-3 4h-32z" fill="url(#pillar)" stroke="#538db7" stroke-opacity=".35"/>
+      <use xlink:href="#spark" y="313" opacity=".42"/>
+    </g>
+    <g id="arch">
+      <use xlink:href="#pier" x="219" y="-38" opacity=".69"/>
+      <path d="M340 1100V374A520 520 0 0 1 860-146" stroke="#071226" stroke-width="54" opacity=".68"/>
+      <path d="M320 1100V374A540 540 0 0 1 860-166M326 1100V374A534 534 0 0 1 860-160M364 1100V374A496 496 0 0 1 860-122" stroke="#74a2c3" opacity=".37" stroke-width="2"/>
+      <path d="M375 1100V374A485 485 0 0 1 860-111" stroke="#9ad8fb" opacity=".31"/>
+      <path d="M314 550h54l-5 7h-44zm0 13h54l-5 9h-44zM314 603h54l-5 6h-44z" fill="#386889" opacity=".47"/>
+      <path d="M393 1100V725Q393 572 456 516 518 572 518 725V1100M407 1100V729Q407 595 456 543 504 595 504 729V1100" fill="url(#pane)" stroke="#86bfdc" opacity=".34"/>
+      <path d="M518 1100V862Q518 700 600 636 682 700 682 862V1100M530 1100V866Q530 716 600 658 670 716 670 866V1100" fill="url(#pane)" stroke="#86bfdc" opacity=".23"/>
+    </g>
+    <g id="lancet" stroke="#9edcff" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M0-417Q-119-327 0-144 119-327 0-417Z" fill="url(#petal)" stroke-opacity=".39"/>
+      <path d="M0-404Q-101-324 0-162 101-324 0-404Z" stroke-opacity=".28"/>
+      <path d="M0-368Q-55-315 0-209 55-315 0-368Z" fill="url(#petal)" stroke-opacity=".43"/>
+      <path d="M0-368V-405M0-209V-162M0-351 16-308 0-239-16-308Z" fill="#88dfff" fill-opacity=".055" stroke-opacity=".24"/>
+      <path d="M0-193V-87" stroke-opacity=".29"/>
+      <g transform="rotate(11.25)">
+        <path d="M0-425V-227M-27-379Q0-401 27-379M-22-360Q0-372 22-360M-12-273 0-309 12-273 0-209Z" stroke-opacity=".3"/>
+        <path d="M0-447 7-429 0-413-7-429Z" fill="#356890" stroke-opacity=".56"/>
+        <path d="M0-437 3-429 0-421-3-429Z" fill="#b2ebff" stroke="none"/>
+        <circle cy="-350" r="9" stroke-opacity=".4"/>
+      </g>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#lancet"/>
+      <use xlink:href="#lancet" transform="rotate(22.5)"/>
+      <use xlink:href="#lancet" transform="rotate(45)"/>
+      <use xlink:href="#lancet" transform="rotate(67.5)"/>
+      <use xlink:href="#spark" transform="translate(0 -440) scale(1.65)" opacity=".57"/>
+    </g>
+  </defs>
+  <use xlink:href="#arch"/>
+  <use xlink:href="#arch" transform="translate(1720) scale(-1 1)"/>
+  <g transform="translate(860 375)">
+    <circle r="446" fill="url(#glass)"/>
+    <g stroke="#a1d6f8">
+      <circle r="476" opacity=".19" stroke-dasharray="1.8 7" stroke-width="2"/>
+      <circle r="462" opacity=".19"/>
+      <circle r="442" opacity=".47" stroke-width="1.5"/>
+      <circle r="439" opacity=".25"/>
+      <circle r="418" opacity=".5"/>
+      <circle r="216" opacity=".21"/>
+      <circle r="210" opacity=".44" stroke-width="1.5"/>
+      <circle r="206" opacity=".22"/>
+    </g>
+    <use xlink:href="#quarter"/>
+    <use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/>
+    <use xlink:href="#quarter" transform="rotate(270)"/>
+  </g>
+  <path d="M0 0H1720V1100H0Z" fill="url(#night)"/>
+</svg>

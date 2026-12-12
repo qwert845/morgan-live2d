@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1221">
+  <meta name="description" content="모르간의 표정과 포즈, 의상을 바꾸고 투명 PNG로 저장하는 비공식 팬 프로젝트입니다.">
+  <meta property="og:title" content="모르간 · Live2D">
+  <meta property="og:image" content="https://qwert845.github.io/morgan-live2d/preview.png">
+  <meta property="og:description" content="네 가지 포즈와 여섯 가지 표정을 브라우저에서 만나 보세요.">
+  <title>모르간 · Live2D</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="model.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="face.js"></script>
+  <script defer src="mesh.js"></script>
+  <script defer src="arms.js"></script>
+  <script defer src="rig.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5Z" fill="currentColor"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.2 8.2 0 1 1 1 7"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="next-icon" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6.5h3L9 4h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+    <symbol id="cursor" viewBox="0 0 24 24"><path d="m4 3 16 9-7.5 1.5L9 20Z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-14.5 20 0-10 14.5-20 0Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 1 0 14 0m-7 7v4m-3 0h6"/></symbol>
+    <symbol id="portrait" viewBox="0 0 24 24"><path d="M3.5 9V4h5m7 0h5v5M3.5 15v5h5m7 0h5v-5"/><circle cx="12" cy="10" r="3.1"/><path d="M7.5 17q4.5-5.5 9 0"/></symbol>
+    <symbol id="bust" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.1"/><path d="M4 20c0-8 16-8 16 0Z"/></symbol>
+    <symbol id="closeup" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="land" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><circle cx="8.3" cy="9.2" r="1.7"/><path d="m2 17 5-4 4 3 5-6 6 5"/></symbol>
+    <symbol id="motion" viewBox="0 0 24 24"><path d="M2 12h4L9 4l5.5 16 3-8H22"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h10m6 0h2"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="face-calm" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="M10 12v1.6m8-1.6v1.6m-6.6 4.2h5.2"/></symbol>
+    <symbol id="face-smile" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="M10 11.4V13m8-1.6V13m-8 3.6q4 5.8 8 0"/></symbol>
+    <symbol id="face-stern" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="m7.6 10.1 4.1 2.2m8.7-2.2-4.1 2.2M10 12v1.9m8-1.9v1.9m-7 4.7q3-2.1 6 0"/></symbol>
+    <symbol id="face-blush" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="M10 10.6v1.2m8-1.2v1.2m-6.5 5.6q2.5 2.6 5 0M8 14l-1 1.6m3.5-1.6-1 1.6M19 14l-1 1.6m3.5-1.6-1 1.6" stroke-width="1.35"/></symbol>
+    <symbol id="face-rest" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="M7.3 12q2.6 3 5 0m3.5 0q2.6 3 5 0m-8.3 5.5h3"/></symbol>
+    <symbol id="face-talk" viewBox="0 0 28 28"><path d="M24.5 14c0 5.6-4.6 9.3-10.5 9.3-1.9 0-3.5-.3-4.8-1l-5.6 1.6 1.6-5A8.7 8.7 0 0 1 3.5 14c0-5.6 4.5-9.5 10.5-9.5s10.5 4 10.5 9.5Z"/><path stroke-width="2.5" d="M9 14h.1m4.9 0h.1m4.9 0h.1"/></symbol>
+  </svg>
+
+  <main id="studio">
+    <section id="stage" aria-label="모르간 라이브 미리보기" data-bg="night">
+      <div class="scenery" aria-hidden="true"><div class="tracery"></div><div class="glints"></div></div>
+      <canvas id="model" aria-label="움직이는 모르간. 화면을 누르면 고개를 끄덕입니다."></canvas>
+      <div class="brand">
+        <svg viewBox="0 0 76 56" aria-hidden="true" fill="none">
+          <path d="m38 1 5 10-5 12-5-12Z" fill="#93e9ff"/>
+          <path d="M12 38 3 17c12 14 18 18 21-10 6 34 20 34 28 0 2 28 10 24 21 10L64 38Q38 27 12 38Z" stroke="currentColor" stroke-width="1.65"/>
+          <path d="M12 43q26-11 52 0M20 46l10-2 8 9 8-9 10 2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="m38 39 3 4-3 4-3-4Z" fill="#93e9ff"/>
+        </svg>
+        <div><h1>Morgan</h1><p>요정국의 여왕</p></div>
+      </div>
+      <div class="stage-tools">
+        <button class="tool" id="pauseButton" type="button" title="일시 정지 (Space)" aria-label="일시 정지"><svg><use href="#pause"/></svg></button>
+        <button class="tool" id="focusButton" type="button" title="감상 모드 (F)" aria-label="감상 모드"><svg><use href="#expand"/></svg></button>
+      </div>
+      <div class="framing" role="group" aria-label="화면 구도">
+        <button data-view="wide" title="전체 (1)" aria-label="전체" aria-pressed="false"><svg><use href="#portrait"/></svg><span>전체</span></button>
+        <button data-view="upper" title="상반신 (2)" aria-label="상반신" aria-pressed="true"><svg><use href="#bust"/></svg><span>상반신</span></button>
+        <button data-view="face" title="얼굴 (3)" aria-label="얼굴" aria-pressed="false"><svg><use href="#closeup"/></svg><span>얼굴</span></button>
+      </div>
+      <div class="loading" role="status">모르간을 불러오는 중…</div>
+    </section>
+
+    <aside id="panel" aria-label="모델 설정" inert>
+      <div class="tabs">
+        <div role="tablist" aria-label="설정 종류">
+          <button role="tab" id="presetsTab" aria-controls="presets" aria-selected="true"><svg><use href="#motion"/></svg>프리셋</button>
+          <button role="tab" id="adjustTab" aria-controls="adjust" aria-selected="false" tabindex="-1"><svg><use href="#sliders"/></svg>세부 조정</button>
+        </div>
+        <button id="resetButton" title="초기화 (R)" aria-label="초기화"><svg><use href="#reset"/></svg></button>
+      </div>
+      <div class="controls">
+        <div role="tabpanel" id="presets" aria-labelledby="presetsTab">
+          <section>
+            <h2>표정</h2>
+            <div class="faces" role="group" aria-label="표정 선택">
+                <button data-face="calm" aria-pressed="true"><svg aria-hidden="true"><use href="#face-calm"/></svg>평온</button>
+                <button data-face="smile" aria-pressed="false"><svg aria-hidden="true"><use href="#face-smile"/></svg>미소</button>
+                <button data-face="stern" aria-pressed="false"><svg aria-hidden="true"><use href="#face-stern"/></svg>위엄</button>
+                <button data-face="blush" aria-pressed="false"><svg aria-hidden="true"><use href="#face-blush"/></svg>홍조</button>
+                <button data-face="rest" aria-pressed="false"><svg aria-hidden="true"><use href="#face-rest"/></svg>명상</button>
+                <button data-face="talk" aria-pressed="false"><svg aria-hidden="true"><use href="#face-talk"/></svg>대화</button>
+            </div>
+          </section>
+          <section>
+            <h2><label for="pose">포즈</label></h2>
+            <div class="poses">
+              <button id="back" aria-label="이전 포즈"><svg><use href="#prev"/></svg></button>
+              <div class="select">
+                <select id="pose">
+                  <option value="idle">편하게 서기</option>
+                  <option value="poise">두 손 모으기</option>
+                  <option value="oath">가슴에 손 얹기</option>
+                  <option value="thought">턱에 손 대기</option>
+                  <option value="custom" disabled hidden>직접 조정</option>
+                </select>
+                <svg aria-hidden="true"><use href="#down"/></svg>
+              </div>
+              <button id="next" aria-label="다음 포즈"><svg><use href="#next-icon"/></svg></button>
+            </div>
+          </section>
+          <section>
+            <h2>의상</h2>
+            <div class="outfits" role="group" aria-label="의상 선택">
+                <button data-outfit="royal" aria-pressed="true"><canvas width="174" height="130" aria-hidden="true"></canvas><span>여왕</span></button>
+                <button data-outfit="santa" aria-pressed="false"><canvas width="174" height="130" aria-hidden="true"></canvas><span>산타</span></button>
+            </div>
+          </section>
+          <section class="options">
+            <label><svg><use href="#cursor"/></svg>시선 추적<input id="tracking" type="checkbox" role="switch" checked></label>
+            <label><svg><use href="#eye"/></svg>자동 깜빡임<input id="autoBlink" type="checkbox" role="switch" checked></label>
+            <label><svg><use href="#mic"/></svg>마이크 립싱크<input id="microphone" type="checkbox" role="switch"></label>
+          </section>
+        </div>
+        <div role="tabpanel" id="adjust" aria-labelledby="adjustTab" hidden>
+          <section>
+            <h2>얼굴</h2>
+              <label class="slider"><span>눈 열림</span><output for="eyes">1</output><input type="range" id="eyes" min="0" max="1" step="0.01" value="1"></label>
+              <label class="slider"><span>입 열림</span><output for="mouth">0</output><input type="range" id="mouth" min="0" max="1" step="0.01" value="0"></label>
+            <label class="row" for="headwear">머리 장식
+              <span class="select"><select id="headwear"><option value="auto">의상에 맞춤</option><option value="crown">왕관</option><option value="hat">산타 모자</option><option value="none">없음</option></select><svg aria-hidden="true"><use href="#down"/></svg></span>
+            </label>
+          </section>
+          <section>
+            <h2>관절</h2>
+              <label class="slider"><span>몸 기울기</span><output for="lean">0</output><input type="range" id="lean" min="-6" max="6" step="0.1" value="0"></label>
+              <label class="slider"><span>왼쪽 어깨</span><output for="armL">0</output><input type="range" id="armL" min="-6" max="30" step="0.5" value="0"></label>
+              <label class="slider"><span>오른쪽 어깨</span><output for="armR">0</output><input type="range" id="armR" min="-6" max="30" step="0.5" value="0"></label>
+              <label class="slider"><span>왼쪽 팔꿈치</span><output for="elbowL">0</output><input type="range" id="elbowL" min="-150" max="176" step="0.5" value="0"></label>
+              <label class="slider"><span>오른쪽 팔꿈치</span><output for="elbowR">0</output><input type="range" id="elbowR" min="-150" max="176" step="0.5" value="0"></label>
+              <label class="slider"><span>왼쪽 손목</span><output for="wristL">0</output><input type="range" id="wristL" min="-42" max="42" step="0.5" value="0"></label>
+              <label class="slider"><span>오른쪽 손목</span><output for="wristR">0</output><input type="range" id="wristR" min="-42" max="42" step="0.5" value="0"></label>
+          </section>
+          <section>
+            <h2>움직임</h2>
+              <label class="slider"><span>호흡 세기</span><output for="breath">1</output><input type="range" id="breath" min="0" max="2" step="0.01" value="1"></label>
+              <label class="slider"><span>바람 세기</span><output for="wind">0.48</output><input type="range" id="wind" min="0" max="2" step="0.01" value="0.48"></label>
+            <label class="row">머리카락과 소매 흔들림<input id="physics" type="checkbox" role="switch" checked></label>
+          </section>
+        </div>
+      </div>
+      <section class="backdrops" role="group" aria-label="배경 선택">
+          <h2><svg><use href="#land"/></svg>배경</h2>
+          <button data-scene="night" title="월광" aria-label="월광" aria-pressed="true"></button>
+          <button data-scene="white" title="흰색" aria-label="흰색" aria-pressed="false"></button>
+          <button data-scene="green" title="크로마키" aria-label="크로마키" aria-pressed="false"></button>
+          <button data-scene="grid" title="투명도 확인" aria-label="투명도 확인" aria-pressed="false"></button>
+      </section>
+      <div class="footer">
+        <button id="saveButton" title="배경 없이 현재 구도 저장 (S)" aria-label="투명 PNG 저장"><svg><use href="#camera"/></svg><span>투명 PNG 저장</span></button>
+      </div>
+    </aside>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
